@@ -5,12 +5,18 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Submit from "./pages/Submit";
+import Evaluation from "./pages/Evaluation";
+import Submissions from "./pages/Submissions";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path="/submit" component={Submit} />
+      <Route path="/evaluation/:id" component={Evaluation} />
+      <Route path="/submissions" component={Submissions} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
